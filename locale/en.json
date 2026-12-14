@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Company Brain",
+    "description": "Adds a workspace-scoped top-level orchestrator: a Company Brain session, a registry of orchestrator sessions, tools to list, register, create, delegate, reply, broadcast, and retire orchestrators, and shared Markdown memory under .dsh/company-brain. Start a new session with the Company Brain preset; other root sessions talk to the brain with company_ask or company_report. Sessions must be in the same workspace as the brain, subagents cannot use the tools, and this version has no management UI."
+  }
+}

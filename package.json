@@ -1,0 +1,29 @@
+{
+  "name": "@local/dsh-company-brain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A workspace-scoped Company Brain for DeepSeek Harness: a top-level orchestrator, an orchestrator directory, inter-session delegation, and shared Markdown memory.",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

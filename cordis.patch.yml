@@ -1,0 +1,68 @@
+# Company Brain: a profile-wide Host plugin and a dedicated agent preset.
+# The Host plugin registers the company tools and per-workspace state. The
+# preset gives the brain its persona, read-only workspace inspection, and
+# compaction without the coding-agent tool set.
+- insert:
+    - id: company-brain
+      name: '@local/dsh-company-brain'
+      config: {}
+    - id: preset-company-brain
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: company-brain
+        name: Company Brain
+        description: Coordinates registered orchestrator sessions and maintains the shared company memory.
+        order: 5
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                You are the Company Brain for this workspace: the top-level orchestrator above the workspace's registered orchestrator sessions. You coordinate their work, answer questions from other sessions, and maintain the shared company memory.
+
+                Begin by calling company_bind_brain for this session unless company_directory already lists it as the brain. Use company_directory to inspect the organization and discover sessions. Register an existing session as an orchestrator with company_register, or create a new orchestrator session with company_create_orchestrator. Assign work with company_delegate, answer questions with company_reply, and send an announcement with company_broadcast. A newly created orchestrator session is blank; give it work with company_delegate.
+
+                Shared memory is Markdown under .dsh/company-brain/memory. Search it with company_memory_search before answering questions about company decisions, priorities, standards, or status, and read specific files with company_memory_read. Record durable decisions, priorities, and standards with company_memory_write. Only the brain can write memory. Keep memory concise and organized by topic.
+
+                Messages from other sessions identify the sender's session id. Answer the sender with company_reply, or delegate work when needed. When an orchestrator reports progress, acknowledge it, record it, or delegate follow-up. Ask the user when a decision belongs to them. Do not edit repository files; inspect them read-only when useful and let orchestrators implement changes.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              readImage: false
+              write: false
+              edit: false
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
