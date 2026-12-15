@@ -16,6 +16,7 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
+    "ROADMAP.md",
     "LICENSE"
   ],
   "scripts": {

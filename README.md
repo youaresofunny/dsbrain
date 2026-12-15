@@ -9,6 +9,9 @@ orchestrators, and curate a shared Markdown memory. The bundle ships a
 profile-wide Host plugin with 14 company tools and a `Company Brain` agent
 preset.
 
+The prioritized development plan and open decisions are in
+[ROADMAP.md](ROADMAP.md).
+
 ## Quick start
 
 1. Install this directory as a bundle (Plugins → Add plugin, or
@@ -144,7 +147,7 @@ unregistering, relay message shape and delivery, broadcast partial failures,
 memory permissions and path safety, size limits, and ungrouped-session
 rejection.
 
-## Limitations and next steps
+## Limitations
 
 - No management UI yet. The UI panel with the organization tree, statuses,
   recent reports, and a "message the brain" box is the planned next step.
